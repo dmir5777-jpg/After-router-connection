@@ -56,12 +56,12 @@ const [text , setText ] = useState('');
          <div className="mb-3">
         <textarea className="form-control" value={text} onChange={handleOnchange} style={{ backgroundColor : props.mode==='dark' ? 'grey': 'white'  ,  color : props.mode==='dark' ? 'white': 'black'}}  id="myBox" rows="8"></textarea>
             </div>
-            <button className='btn btn-primary mx-1' onClick={handleClick} >Convert to Uppercase</button>
-            <button className='btn btn-primary mx-1' onClick={handlelowClick} >Convert to lowercase</button>
-              <button className='btn btn-primary mx-1' onClick={handleExtraSpaces} >Remove extra Space </button>
-               <button className='btn btn-primary mx-1' onClick={handleClearClick} >Clear Text </button>
+            <button className='btn btn-primary mx-1 my-1' onClick={handleClick} >Convert to Uppercase</button>
+            <button className='btn btn-primary mx-1  my-1' onClick={handlelowClick} >Convert to lowercase</button>
+              <button className='btn btn-primary mx-1 my-1' onClick={handleExtraSpaces} >Remove extra Space </button>
+               <button className='btn btn-primary mx-1  my-1' onClick={handleClearClick} >Clear Text </button>
 
-               <button className='btn btn-primary mx-1' onClick={ handleCopyClick} > Copy Text </button>
+               <button className='btn btn-primary mx-1  my-1' onClick={ handleCopyClick} > Copy Text </button>
 
 
 
@@ -70,7 +70,7 @@ const [text , setText ] = useState('');
 
        <div className="container my-3" style={{ color : props.mode==='dark' ? 'white': '#03274a'}}>
         <h1>This is the summary of Text </h1>
-        <p> This Text has {text.split(" ").length}  words  and {text.length} chracters</p>
+        <p> This Text has {text.split(" ").filter((element)=>{return element.length!==0}).length}  words  and {text.length} chracters</p>
         <h2>Time Taken to Read </h2>
         <p>  { 0.008 * text.split(" ").length}  minutes read </p>
 
