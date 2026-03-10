@@ -74,9 +74,9 @@ const [btnText, setBtnText] = useState("Enable Dark Mode ")
     </div>
   </div>
 </div>
-<div className="container my-2">
+{/* <div className="container my-2">
 <button   onClick = {toggleStyle} type="button" className="btn btn-danger">{btnText}</button>
-</div>
+</div> */}
     </div>
   )
 }

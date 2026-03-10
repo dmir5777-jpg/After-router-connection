@@ -1,13 +1,19 @@
 
 import './App.css';
-// import About from './components/About';
+
+import About from './components/About';
 import Navbar from './components/Navbar';
 import Text from './components/Text'
 import React , {useState} from 'react';
 import Alert from './components/Alert';
-// import { Router, Switch } from 'react-router'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 
+
+
+<Router>
+  <Navbar />
+</Router>
 
 
 
@@ -54,25 +60,49 @@ function App() {
 
   }
   return (
-     <>
+    //  <>
       
-       {/* <Navbar  title = "Text Utils" aboutText = "About Text"/> */}
+    //    {/* <Navbar  title = "Text Utils" aboutText = "About Text"/> */}
        
 
         
-        <Navbar title = "Text Utils " mode = {mode}  toggleMode ={toggleMode}/>
-        <Alert  alert = {alert} />
-         {/* <About/> */}
+    //     <Navbar title = "Text Utils " mode = {mode}  toggleMode ={toggleMode}/>
+    //     <Alert  alert = {alert} />
+    //      {/* <About/> */}
 
-        {/* <Navbar title = "Text Utils "/> */}
-       <div className="container my-3">
+    //     {/* <Navbar title = "Text Utils "/> */}
+    //    <div className="container my-3">
 
 
-          <Text  showAlert = {showAlert} heading = "Enter the text to Analyze" mode = {mode} />
-        </div>
+    //       <Text  showAlert = {showAlert} heading = "Enter the text to Analyze" mode = {mode} />
+    //     </div>
         
        
-          </>
+    //       </>
+
+<>
+<Router>
+
+<Navbar title="Text Utils" mode={mode} toggleMode={toggleMode}/>
+<Alert alert={alert} />
+
+<div className="container my-3">
+
+<Routes>
+
+<Route path="/" element={
+<Text showAlert={showAlert} heading="Enter the text to Analyze" mode={mode}/>
+} />
+
+<Route path="/about" element={<About mode={mode}/>} />
+
+</Routes>
+
+</div>
+
+</Router>
+</>
+
   )
 
 }
